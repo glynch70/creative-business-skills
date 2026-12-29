@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Before you hit send | Workshop practice</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f2eb;color:#152f2a;font:1rem/1.54 system-ui,sans-serif}
+main{max-width:960px;margin:auto;padding:clamp(16px,4vw,42px)}
+header{display:flex;align-items:center;justify-content:space-between;gap:1em;border-bottom:1px solid #bdc7bc;padding:0 0 16px;font-size:.78rem;font-weight:650;letter-spacing:.05em}
+header b{background:#d5ecab;padding:6px 10px;border-radius:6px}
+h1,h2,h3,p{margin:0}
+h1{font:normal clamp(2.35rem,6vw,4.3rem)/1.05 Georgia,serif;letter-spacing:-.045em;margin:28px 0 12px}
+.intro{max-width:62ch;color:#39534d}
+fieldset{border:0;padding:0;min-width:0;margin:26px 0}
+legend,.label{font-size:.76rem;letter-spacing:.09em;text-transform:uppercase;font-weight:750;padding:0;margin-bottom:10px}
+input{position:absolute;width:1px;height:1px;clip-path:inset(50%)}
+label,summary{cursor:pointer}
+label{display:inline-block;padding:11px 16px;margin:0 4px 8px 0;font-weight:650;border:1px solid #77928b;border-radius:8px}
+input:checked+label{background:#16483e;color:white;border-color:#16483e}
+input:focus-visible+label,summary:focus-visible{outline:3px solid #b34d14;outline-offset:3px}
+section{display:none;gap:16px;margin-top:15px;grid-template-columns: 1fr 1.2fr;align-items:start}
+#booking:checked~#booking-case,#collection:checked~#collection-case{display:grid}
+aside,article{border-radius:16px;padding:clamp(18px,3vw,30px);min-width:0}
+aside{background:#16483e;color:white}
+aside .label{color:#d5ecab}
+aside p+p{margin-top:12px}
+article{background:white;border:1px solid #dee0d7}
+h2{line-height:1.24;font-size:1.4rem;letter-spacing:-.025em}
+h3{font-size:1rem;margin:20px 0 5px}
+ol{padding-left:23px}
+li{margin:9px 0}
+details{margin-top:18px;border-top:1px solid #d9dfd6}
+summary{padding:14px 0 8px;font-weight:700;color:#155449;min-height:48px}
+details p{margin-top:7px}
+.reply{background:#edf5e6;padding:14px;border-radius:8px}
+footer{color:#47615b;font-size:.88rem}
+@media(max-width:680px){section{grid-template-columns:1fr}label{font-size:.94rem;padding:12px}header{letter-spacing:0}h1{margin-top:20px}}
+</style>
+</head>
+<body>
+<main>
+<header><span>WORKSHOP PRACTICE</span><b>Offline demo</b></header>
+<h1>Before you hit send</h1>
+<p class="intro">Read the bike shop notes. Pick the reply you can stand behind, then reveal the reasoning. These are fictional, prewritten examples. No live AI is running.</p>
+<fieldset>
+<legend>Choose a case</legend>
+<input type="radio" name="case" id="booking" checked><label for="booking">01 · Booking</label>
+<input type="radio" name="case" id="collection"><label for="collection">02 · Collection</label>
+<section id="booking-case" aria-label="Booking exercise">
+<aside>
+<p class="label">Workshop notes</p>
+<p>Customer wants new bar tape fitted on Friday. Orange if possible. Diary and stock still to check.</p>
+<h3>Prompt to reuse</h3>
+<p>Write as the bike shop owner. Turn the notes into a friendly two-sentence reply. Acknowledge the request and say what needs checking. Only confirm a date or colour if the notes show it’s agreed.</p>
+</aside>
+<article>
+<p class="label">Your call · 01</p>
+<h2>Which reply can you send?</h2>
+<ol type="A"><li>You're booked in for Friday. I've put orange tape aside.</li><li>Thanks for asking about Friday. I’ll check the diary and whether I have orange tape in stock.</li></ol>
+<details><summary>Reveal the answer and draft</summary>
+<p><strong>B is supported.</strong> Friday is a request. Neither a slot nor the tape has been reserved.</p>
+<h3>Example reply</h3>
+<p class="reply">Thanks for asking about Friday. I’ll check the diary and whether I have orange tape in stock.</p>
+</details>
+</article>
+</section>
+<section id="collection-case" aria-label="Collection exercise">
+<aside>
+<p class="label">Workshop notes</p>
+<p>New tape fitted. Final check still outstanding. Customer asks whether they can collect at four. No collection time agreed.</p>
+<h3>Prompt to reuse</h3>
+<p>Act as the mechanic. Give a two-sentence update using only the notes. Separate the work already done from the remaining check and leave collection unconfirmed unless the notes give a confirmed time.</p>
+</aside>
+<article>
+<p class="label">Your call · 02</p>
+<h2>Is the bike ready to collect?</h2>
+<ol type="A"><li>The new tape is on. I still need to do the final check before I can confirm collection at four.</li><li>All checked and ready. See you at four.</li></ol>
+<details><summary>Reveal the answer and draft</summary>
+<p><strong>A is supported.</strong> Fitting the tape completes one task. The final check and collection time are still open.</p>
+<h3>Example reply</h3>
+<p class="reply">The new tape is on. I still need to do the final check before I can confirm collection at four.</p>
+</details>
+</article>
+</section>
+</fieldset>
+<footer>For trainers · Ask which words turn a request into a promise. Then try the second case.</footer>
+</main>
+</body>
+</html>
